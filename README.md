@@ -13,6 +13,8 @@ images, alertes de pannes, logs, actions **start / stop / restart / down** et **
 |---|---|
 | [`docker-dashboard/`](docker-dashboard/) | Code source de l'application (backend + frontend + compose) |
 | [`docker-dashboard/README.md`](docker-dashboard/README.md) | Documentation complète : variables d'env, endpoints, sécurité |
+| [`docker-dashboard/DEPLOY.md`](docker-dashboard/DEPLOY.md) | Guide de déploiement sur un VPS Hostinger (DNS, Compose, nginx, HTTPS) |
+| [`docker-dashboard/sauvegarde_vps_salawat.md`](docker-dashboard/sauvegarde_vps_salawat.md) | Sauvegarde de la base de prod du VPS K2 (cron, déplacement, vérifications) |
 | `📋 Cahier des charges + Prompt Claude Code.md` | Cahier des charges du projet |
 | `PROMPT.md` | Prompt de génération |
 

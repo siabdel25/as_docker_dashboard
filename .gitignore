@@ -27,3 +27,6 @@ Thumbs.db
 # Outils locaux
 .claude/settings.local.json
 coverage/
+
+# Secrets de déploiement locaux
+docker-dashboard/deploy/*.txt

@@ -58,6 +58,8 @@ Ouvrir `http://localhost:8080` → **Dashboard** → saisir la valeur de `API_TO
 nginx sert la SPA et proxifie `/api` vers `backend:3000`. Le navigateur reste donc sur la même origine.
 Le backend tourne en utilisateur non-root, avec un système de fichiers en lecture seule et `no-new-privileges`.
 
+> 🌐 **Déploiement sur un VPS public (DNS, HTTPS, nginx)** : voir [DEPLOY.md](DEPLOY.md).
+
 ## Lancement en développement
 
 ```bash
