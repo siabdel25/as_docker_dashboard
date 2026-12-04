@@ -1,0 +1,43 @@
+name: dockerwatch
+
+services:
+  backend:
+    build: ./backend
+    image: dockerwatch-backend:1.0.0
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      API_TOKEN: ${API_TOKEN:?API_TOKEN doit être défini dans .env}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:8080}
+    # Socket monté en :ro (le fichier n'est pas réécrit) ; dockerode appelle l'API Docker via ce socket.
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    # Le process tourne en utilisateur "node" : on lui ajoute le GID du groupe docker de l'hôte
+    group_add:
+      - "${DOCKER_GID:-999}"
+    # Exposé uniquement en local ; le frontend y accède via le réseau interne compose
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-3000}:3000"
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    labels:
+      origin.path: "./backend"
+      description: "DockerWatch API (Express + dockerode)"
+
+  frontend:
+    build: ./frontend
+    image: dockerwatch-frontend:1.0.0
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      origin.path: "./frontend"
+      description: "DockerWatch UI (Vue 3 servie par nginx)"

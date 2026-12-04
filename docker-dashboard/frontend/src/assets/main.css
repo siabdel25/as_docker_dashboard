@@ -1,0 +1,154 @@
+/* ===== DockerWatch — design system (thème sombre) ===== */
+:root,
+[data-bs-theme='dark'] {
+  --dw-bg: #0b1220;
+  --dw-card: #131c2e;
+  --dw-card-2: #182339;
+  --dw-border: #1f2a44;
+  --dw-text: #e6edf7;
+  --dw-muted: #8b9bb4;
+  --dw-primary: #22d3ee;
+  --dw-success: #22c55e;
+  --dw-warning: #f59e0b;
+  --dw-danger: #ef4444;
+  --dw-radius: 0.6rem;
+  --dw-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  --dw-t: 150ms ease;
+
+  /* Surcharge des variables Bootstrap */
+  --bs-body-bg: var(--dw-bg);
+  --bs-body-color: var(--dw-text);
+  --bs-border-color: var(--dw-border);
+  --bs-secondary-color: var(--dw-muted);
+  --bs-tertiary-bg: var(--dw-card-2);
+  --bs-primary: var(--dw-primary);
+  --bs-primary-rgb: 34, 211, 238;
+  --bs-success: var(--dw-success);
+  --bs-success-rgb: 34, 197, 94;
+  --bs-warning: var(--dw-warning);
+  --bs-warning-rgb: 245, 158, 11;
+  --bs-danger: var(--dw-danger);
+  --bs-danger-rgb: 239, 68, 68;
+  --bs-info-rgb: 56, 189, 248;
+  --bs-link-color: var(--dw-primary);
+  --bs-link-color-rgb: 34, 211, 238;
+  --bs-link-hover-color: #67e8f9;
+  --bs-font-sans-serif: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+html, body { background: var(--dw-bg); color: var(--dw-text); }
+body { -webkit-font-smoothing: antialiased; }
+.text-muted, .text-secondary { color: var(--dw-muted) !important; }
+.text-primary { color: var(--dw-primary) !important; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ----- Cartes ----- */
+.dw-card {
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+  border-radius: calc(var(--dw-radius) * 1.5);
+  box-shadow: var(--dw-shadow);
+}
+.dw-card-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+  padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--dw-border);
+}
+.dw-card-title { font-size: 0.95rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
+
+/* ----- Boutons ----- */
+.btn { border-radius: var(--dw-radius); transition: all var(--dw-t); font-weight: 500; }
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  --bs-btn-bg: var(--dw-primary); --bs-btn-border-color: var(--dw-primary); --bs-btn-color: #04212a;
+  --bs-btn-hover-bg: #67e8f9; --bs-btn-hover-border-color: #67e8f9; --bs-btn-hover-color: #04212a;
+  --bs-btn-active-bg: #06b6d4; --bs-btn-active-border-color: #06b6d4; --bs-btn-active-color: #04212a;
+  --bs-btn-disabled-bg: var(--dw-primary); --bs-btn-disabled-border-color: var(--dw-primary); --bs-btn-disabled-color: #04212a;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--dw-primary); --bs-btn-border-color: rgba(34, 211, 238, 0.45);
+  --bs-btn-hover-bg: rgba(34, 211, 238, 0.12); --bs-btn-hover-color: var(--dw-primary); --bs-btn-hover-border-color: var(--dw-primary);
+  --bs-btn-active-bg: rgba(34, 211, 238, 0.2); --bs-btn-active-color: var(--dw-primary); --bs-btn-active-border-color: var(--dw-primary);
+}
+.btn-ghost {
+  --bs-btn-color: var(--dw-text); --bs-btn-border-color: var(--dw-border); --bs-btn-hover-bg: var(--dw-card-2);
+  --bs-btn-hover-color: var(--dw-text); --bs-btn-hover-border-color: #2c3b5e;
+  --bs-btn-active-bg: var(--dw-card-2); --bs-btn-active-color: var(--dw-text); --bs-btn-active-border-color: #2c3b5e;
+  --bs-btn-disabled-color: var(--dw-muted); --bs-btn-disabled-border-color: var(--dw-border);
+}
+.btn-icon { width: 1.9rem; height: 1.9rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ----- Badges (variantes "soft") ----- */
+.badge { font-weight: 600; letter-spacing: 0.01em; border-radius: 0.45rem; }
+.badge-soft-success { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+.badge-soft-danger { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-soft-warning { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-soft-info { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+.badge-soft-secondary { background: rgba(139, 155, 180, 0.12); color: var(--dw-muted); border: 1px solid rgba(139, 155, 180, 0.25); }
+.badge-soft-primary { background: rgba(34, 211, 238, 0.12); color: var(--dw-primary); border: 1px solid rgba(34, 211, 238, 0.3); }
+
+/* ----- Formulaires ----- */
+.form-control, .form-select {
+  background-color: var(--dw-bg); border-color: var(--dw-border); color: var(--dw-text); border-radius: var(--dw-radius);
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--dw-bg); color: var(--dw-text); border-color: var(--dw-primary);
+  box-shadow: 0 0 0 0.2rem rgba(34, 211, 238, 0.18);
+}
+.form-control::placeholder { color: #5b6b86; }
+.input-group-text { background: var(--dw-card-2); border-color: var(--dw-border); color: var(--dw-muted); }
+
+/* ----- Tableaux ----- */
+.dw-table-wrap { overflow: auto; max-height: 70vh; -webkit-overflow-scrolling: touch; }
+.dw-table {
+  --bs-table-bg: transparent; --bs-table-color: var(--dw-text); --bs-table-border-color: var(--dw-border);
+  --bs-table-hover-bg: rgba(34, 211, 238, 0.05); --bs-table-hover-color: var(--dw-text);
+  margin: 0; font-size: 0.86rem;
+}
+.dw-table thead th {
+  position: sticky; top: 0; z-index: 2; background: var(--dw-card-2); color: var(--dw-muted);
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+  border-bottom: 1px solid var(--dw-border); padding: 0.65rem 0.75rem;
+}
+.dw-table thead th.sortable { cursor: pointer; user-select: none; }
+.dw-table thead th.sortable:hover { color: var(--dw-text); }
+.dw-table td { vertical-align: middle; padding: 0.6rem 0.75rem; white-space: nowrap; }
+.dw-table tbody tr { transition: background var(--dw-t); }
+.truncate { max-width: 220px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; }
+
+/* ----- Barres de progression fines ----- */
+.dw-bar { height: 4px; background: var(--dw-border); border-radius: 4px; overflow: hidden; min-width: 60px; }
+.dw-bar > span { display: block; height: 100%; background: var(--dw-primary); transition: width 400ms ease; }
+
+/* ----- Pagination ----- */
+.pagination {
+  --bs-pagination-bg: transparent; --bs-pagination-color: var(--dw-text); --bs-pagination-border-color: var(--dw-border);
+  --bs-pagination-hover-bg: var(--dw-card-2); --bs-pagination-hover-color: var(--dw-text); --bs-pagination-hover-border-color: var(--dw-border);
+  --bs-pagination-active-bg: var(--dw-primary); --bs-pagination-active-border-color: var(--dw-primary); --bs-pagination-active-color: #04212a;
+  --bs-pagination-disabled-bg: transparent; --bs-pagination-disabled-color: #4b5a75; --bs-pagination-disabled-border-color: var(--dw-border);
+  --bs-pagination-focus-box-shadow: none; --bs-pagination-focus-bg: var(--dw-card-2); --bs-pagination-focus-color: var(--dw-text);
+}
+
+/* ----- Skeletons ----- */
+.skeleton {
+  background: linear-gradient(90deg, var(--dw-card-2) 25%, #22304d 50%, var(--dw-card-2) 75%);
+  background-size: 200% 100%; animation: dw-shimmer 1.3s infinite linear; border-radius: 0.4rem;
+}
+@keyframes dw-shimmer { to { background-position: -200% 0; } }
+
+/* ----- Modales (rendues sans le JS Bootstrap) ----- */
+.dw-modal-backdrop { position: fixed; inset: 0; background: rgba(3, 7, 18, 0.7); backdrop-filter: blur(3px); z-index: 1050; }
+.dw-modal { z-index: 1055; }
+.dw-modal .modal-content { background: var(--dw-card); border: 1px solid var(--dw-border); border-radius: calc(var(--dw-radius) * 1.5); color: var(--dw-text); box-shadow: var(--dw-shadow); }
+.dw-modal .modal-header, .dw-modal .modal-footer { border-color: var(--dw-border); }
+
+/* ----- Toasts ----- */
+.dw-toast { background: var(--dw-card); border: 1px solid var(--dw-border); color: var(--dw-text); border-radius: var(--dw-radius); box-shadow: var(--dw-shadow); }
+
+/* ----- Transitions Vue ----- */
+.fade-enter-active, .fade-leave-active { transition: opacity 150ms ease, transform 150ms ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; transform: translateY(6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
